@@ -15,6 +15,18 @@ An app exposes `./mount` (`Mount`) from its Module Federation build. The host ca
 
 Planned: auth state, config resolution, an API client and telemetry helpers.
 
+## Component registry
+
+`registry/` holds shadcn components that apps copy in instead of importing a shared library. `pnpm registry:build` regenerates `registry.json` from the source folder and writes static JSON to `public/r/` (serve it from any web server; nothing needs publishing).
+
+In an app's `components.json`:
+
+```json
+{ "registries": { "@rts": "https://<your-host>/r/{name}.json" } }
+```
+
+Then `npx shadcn add @rts/sidebar` copies the component and what it needs; `npx shadcn add @rts/button --diff` shows how the local copy differs from the registry.
+
 ## Rules for this package
 
 It is published publicly. Keep company names, internal URLs, realm and client IDs and business logic out; settings come from the consuming app or host.

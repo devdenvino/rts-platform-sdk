@@ -16,31 +16,33 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "registry:build": "node scripts/build-registry.mjs && shadcn build --output ./public/r"
   },
   "peerDependencies": {
     "@tanstack/react-router": ">=1.100.0",
+    "axios": ">=1.7.0",
     "oidc-client-ts": ">=3.0.0",
     "react": ">=19.0.0",
-    "axios": ">=1.7.0",
     "react-dom": ">=19.0.0",
     "react-oidc-context": ">=3.0.0"
   },
   "devDependencies": {
     "@tanstack/react-router": "1.170.18",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
     "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "axios": "^1.13.0",
+    "jsdom": "^26.1.0",
     "oidc-client-ts": "3.5.0",
     "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-oidc-context": "3.3.0",
+    "shadcn": "^4.24.1",
     "tsup": "^8.5.0",
     "typescript": "~5.9.3",
-    "vitest": "^3.2.4",
-    "axios": "^1.13.0",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/dom": "^10.4.0",
-    "jsdom": "^26.1.0",
-    "react-dom": "19.2.8",
-    "@types/react-dom": "^19.2.0",
-    "react-oidc-context": "3.3.0"
+    "vitest": "^3.2.4"
   },
   "license": "MIT"
 }
