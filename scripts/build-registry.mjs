@@ -3,7 +3,7 @@
 // (other items of this registry, written as `@<namespace>/<name>`).
 //   node scripts/build-registry.mjs [sourceDir] [libUtilsFile]
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { basename, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 
 const NAMESPACE = '@rts'
 const src = resolve(process.argv[2] ?? '../rts-common/src/components/ui')
@@ -12,6 +12,7 @@ const hooksDir = resolve(process.argv[4] ?? '../rts-common/src/hooks')
 const out = resolve('registry')
 
 rmSync(join(out, 'ui'), { recursive: true, force: true })
+for (const d of ['status-routes', 'global-dialog']) rmSync(join(out, 'blocks', d), { recursive: true, force: true })
 mkdirSync(join(out, 'ui'), { recursive: true })
 mkdirSync(join(out, 'lib'), { recursive: true })
 mkdirSync(join(out, 'hooks'), { recursive: true })
@@ -59,7 +60,81 @@ for (const b of BLOCKS) {
     description: b.description,
     dependencies: b.dependencies,
     registryDependencies: b.uses.map((u) => `${NAMESPACE}/${u}`),
-    files: names.map((n) => ({ path: `registry/${b.dir}/${n}`, type: 'registry:component' })),
+    files: names.map((n) => ({ path: `registry/${b.dir}/${n}`, type: 'registry:component', target: `src/components/${b.name}/${n}` })),
+  })
+}
+
+// Extras: pieces taken from the common source folders (rewritten to the app's `@/` aliases) and hand-written ones.
+const common = resolve(process.argv[5] ?? '../rts-common/src')
+const rewrite = (t) =>
+  t
+    .replaceAll('"../../ui/', '"@/components/ui/')
+    .replaceAll('"../../../lib/', '"@/lib/')
+const EXTRAS = [
+  {
+    name: 'animations',
+    type: 'registry:lib',
+    title: 'Motion presets',
+    dependencies: ['motion'],
+    files: [{ from: `${common}/lib/animations.ts`, to: 'lib/animations.ts', type: 'registry:lib' }],
+  },
+  {
+    name: 'status-routes',
+    type: 'registry:block',
+    title: 'Loading, error and not-found screens',
+    dependencies: ['@tanstack/react-router', 'lucide-react', 'motion'],
+    uses: ['button', 'card', 'animations'],
+    files: ['loading', 'error-boundary', 'not-found'].map((n) => ({
+      from: `${common}/components/shared/status-routes/${n}.tsx`, to: `blocks/status-routes/${n}.tsx`, type: 'registry:component',
+    })),
+  },
+  {
+    name: 'global-dialog',
+    type: 'registry:block',
+    title: 'confirm() / alert() dialogs',
+    description: 'Mount GlobalDialogProvider once, then await confirm({...}) from anywhere.',
+    uses: ['alert-dialog', 'button', 'dialog'],
+    files: ['store.ts', 'provider.tsx', 'alert.tsx', 'dialog.tsx', 'index.ts'].map((n) => ({
+      from: `${common}/components/shared/dialog/${n}`, to: `blocks/global-dialog/${n}`, type: 'registry:component',
+    })),
+  },
+  {
+    name: 'router-breadcrumb',
+    type: 'registry:ui',
+    title: 'Breadcrumb that follows the router',
+    dependencies: ['@radix-ui/react-slot', '@tanstack/react-router', 'lucide-react'],
+    uses: ['utils'],
+    files: [{ from: `${common}/components/ui/custom/breadcrumb.tsx`, to: 'ui/router-breadcrumb.tsx', type: 'registry:ui' }],
+  },
+  {
+    name: 'theme',
+    type: 'registry:block',
+    title: 'Light/dark theme',
+    description: 'ThemeProvider and useTheme, plus the CSS variables for the colour schemes.',
+    files: [
+      { from: 'registry/blocks/theme/theme-provider.tsx', to: 'blocks/theme/theme-provider.tsx', type: 'registry:component', keep: true },
+      ...['themes', 'config', 'variables', 'base'].map((n) => ({
+        from: `${common}/styles/${n}.css`, to: `styles/${n}.css`, type: 'registry:file', target: `src/styles/${n}.css`,
+      })),
+    ],
+  },
+]
+for (const x of EXTRAS) {
+  const files = x.files.map((f) => {
+    const dest = join(out, f.to)
+    mkdirSync(dirname(dest), { recursive: true })
+    if (!f.keep) writeFileSync(dest, rewrite(readFileSync(f.from, 'utf8')))
+    const target = f.target ?? (f.type === 'registry:component' ? `src/components/${f.to.replace(/^blocks\//, '')}` : undefined)
+    return { path: `registry/${f.to}`, type: f.type, ...(target ? { target } : {}) }
+  })
+  items.push({
+    name: x.name,
+    type: x.type,
+    title: x.title,
+    ...(x.description ? { description: x.description } : {}),
+    ...(x.dependencies ? { dependencies: x.dependencies } : {}),
+    ...(x.uses ? { registryDependencies: x.uses.map((u) => `${NAMESPACE}/${u}`) } : {}),
+    files,
   })
 }
 

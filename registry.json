@@ -51,23 +51,164 @@
       "files": [
         {
           "path": "registry/blocks/app-shell/app-shell.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "src/components/app-shell/app-shell.tsx"
         },
         {
           "path": "registry/blocks/app-shell/app-switcher.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "src/components/app-shell/app-switcher.tsx"
         },
         {
           "path": "registry/blocks/app-shell/nav-access.ts",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "src/components/app-shell/nav-access.ts"
         },
         {
           "path": "registry/blocks/app-shell/nav-items.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "src/components/app-shell/nav-items.tsx"
         },
         {
           "path": "registry/blocks/app-shell/user-menu.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "src/components/app-shell/user-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animations",
+      "type": "registry:lib",
+      "title": "Motion presets",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/animations.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-routes",
+      "type": "registry:block",
+      "title": "Loading, error and not-found screens",
+      "dependencies": [
+        "@tanstack/react-router",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@rts/button",
+        "@rts/card",
+        "@rts/animations"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/status-routes/loading.tsx",
+          "type": "registry:component",
+          "target": "src/components/status-routes/loading.tsx"
+        },
+        {
+          "path": "registry/blocks/status-routes/error-boundary.tsx",
+          "type": "registry:component",
+          "target": "src/components/status-routes/error-boundary.tsx"
+        },
+        {
+          "path": "registry/blocks/status-routes/not-found.tsx",
+          "type": "registry:component",
+          "target": "src/components/status-routes/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "global-dialog",
+      "type": "registry:block",
+      "title": "confirm() / alert() dialogs",
+      "description": "Mount GlobalDialogProvider once, then await confirm({...}) from anywhere.",
+      "registryDependencies": [
+        "@rts/alert-dialog",
+        "@rts/button",
+        "@rts/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/global-dialog/store.ts",
+          "type": "registry:component",
+          "target": "src/components/global-dialog/store.ts"
+        },
+        {
+          "path": "registry/blocks/global-dialog/provider.tsx",
+          "type": "registry:component",
+          "target": "src/components/global-dialog/provider.tsx"
+        },
+        {
+          "path": "registry/blocks/global-dialog/alert.tsx",
+          "type": "registry:component",
+          "target": "src/components/global-dialog/alert.tsx"
+        },
+        {
+          "path": "registry/blocks/global-dialog/dialog.tsx",
+          "type": "registry:component",
+          "target": "src/components/global-dialog/dialog.tsx"
+        },
+        {
+          "path": "registry/blocks/global-dialog/index.ts",
+          "type": "registry:component",
+          "target": "src/components/global-dialog/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "router-breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb that follows the router",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "@tanstack/react-router",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/router-breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:block",
+      "title": "Light/dark theme",
+      "description": "ThemeProvider and useTheme, plus the CSS variables for the colour schemes.",
+      "files": [
+        {
+          "path": "registry/blocks/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme/theme-provider.tsx"
+        },
+        {
+          "path": "registry/styles/themes.css",
+          "type": "registry:file",
+          "target": "src/styles/themes.css"
+        },
+        {
+          "path": "registry/styles/config.css",
+          "type": "registry:file",
+          "target": "src/styles/config.css"
+        },
+        {
+          "path": "registry/styles/variables.css",
+          "type": "registry:file",
+          "target": "src/styles/variables.css"
+        },
+        {
+          "path": "registry/styles/base.css",
+          "type": "registry:file",
+          "target": "src/styles/base.css"
         }
       ]
     },

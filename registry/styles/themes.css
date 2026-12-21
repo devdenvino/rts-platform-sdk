@@ -1,0 +1,406 @@
+
+/* ─── Color scheme overrides ────────────────────────────────────────────────── */
+/* ThemeProvider sets data-color-scheme on <html>. Neutral = base (:root).      */
+/* Each scheme overrides brand-color tokens only: primary, ring, chart-1..5,   */
+/* sidebar-primary. All other tokens (bg, card, muted…) remain neutral.         */
+
+.light[data-color-scheme="neutral"] {
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+.dark[data-color-scheme="neutral"] {
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+.light[data-color-scheme="amber"] {
+    --primary: var(--color-amber-600);
+    --primary-foreground: var(--color-amber-50);
+    --ring: var(--color-amber-400);
+    --chart-1: var(--color-amber-300);
+    --chart-2: var(--color-amber-500);
+    --chart-3: var(--color-amber-600);
+    --chart-4: var(--color-amber-700);
+    --chart-5: var(--color-amber-800);
+    --sidebar-primary: var(--color-amber-600);
+    --sidebar-primary-foreground: var(--color-amber-50);
+    --sidebar-ring: var(--color-amber-400);
+}
+.dark[data-color-scheme="amber"] {
+    --primary: var(--color-amber-500);
+    --primary-foreground: var(--color-amber-50);
+    --ring: var(--color-amber-900);
+    --sidebar-primary: var(--color-amber-500);
+    --sidebar-primary-foreground: var(--color-amber-50);
+    --sidebar-ring: var(--color-amber-900);
+}
+
+.light[data-color-scheme="blue"] {
+    --primary: var(--color-blue-600);
+    --primary-foreground: var(--color-blue-50);
+    --ring: var(--color-blue-400);
+    --chart-1: var(--color-blue-300);
+    --chart-2: var(--color-blue-500);
+    --chart-3: var(--color-blue-600);
+    --chart-4: var(--color-blue-700);
+    --chart-5: var(--color-blue-800);
+    --sidebar-primary: var(--color-blue-600);
+    --sidebar-primary-foreground: var(--color-blue-50);
+    --sidebar-ring: var(--color-blue-400);
+}
+.dark[data-color-scheme="blue"] {
+    --primary: var(--color-blue-500);
+    --primary-foreground: var(--color-blue-50);
+    --ring: var(--color-blue-900);
+    --sidebar-primary: var(--color-blue-500);
+    --sidebar-primary-foreground: var(--color-blue-50);
+    --sidebar-ring: var(--color-blue-900);
+}
+
+.light[data-color-scheme="cyan"] {
+    --primary: var(--color-cyan-600);
+    --primary-foreground: var(--color-cyan-50);
+    --ring: var(--color-cyan-400);
+    --chart-1: var(--color-cyan-300);
+    --chart-2: var(--color-cyan-500);
+    --chart-3: var(--color-cyan-600);
+    --chart-4: var(--color-cyan-700);
+    --chart-5: var(--color-cyan-800);
+    --sidebar-primary: var(--color-cyan-600);
+    --sidebar-primary-foreground: var(--color-cyan-50);
+    --sidebar-ring: var(--color-cyan-400);
+}
+.dark[data-color-scheme="cyan"] {
+    --primary: var(--color-cyan-500);
+    --primary-foreground: var(--color-cyan-50);
+    --ring: var(--color-cyan-900);
+    --sidebar-primary: var(--color-cyan-500);
+    --sidebar-primary-foreground: var(--color-cyan-50);
+    --sidebar-ring: var(--color-cyan-900);
+}
+
+.light[data-color-scheme="emerald"] {
+    --primary: var(--color-emerald-600);
+    --primary-foreground: var(--color-emerald-50);
+    --ring: var(--color-emerald-400);
+    --chart-1: var(--color-emerald-300);
+    --chart-2: var(--color-emerald-500);
+    --chart-3: var(--color-emerald-600);
+    --chart-4: var(--color-emerald-700);
+    --chart-5: var(--color-emerald-800);
+    --sidebar-primary: var(--color-emerald-600);
+    --sidebar-primary-foreground: var(--color-emerald-50);
+    --sidebar-ring: var(--color-emerald-400);
+}
+.dark[data-color-scheme="emerald"] {
+    --primary: var(--color-emerald-500);
+    --primary-foreground: var(--color-emerald-50);
+    --ring: var(--color-emerald-900);
+    --sidebar-primary: var(--color-emerald-500);
+    --sidebar-primary-foreground: var(--color-emerald-50);
+    --sidebar-ring: var(--color-emerald-900);
+}
+
+.light[data-color-scheme="fuchsia"] {
+    --primary: var(--color-fuchsia-600);
+    --primary-foreground: var(--color-fuchsia-50);
+    --ring: var(--color-fuchsia-400);
+    --chart-1: var(--color-fuchsia-300);
+    --chart-2: var(--color-fuchsia-500);
+    --chart-3: var(--color-fuchsia-600);
+    --chart-4: var(--color-fuchsia-700);
+    --chart-5: var(--color-fuchsia-800);
+    --sidebar-primary: var(--color-fuchsia-600);
+    --sidebar-primary-foreground: var(--color-fuchsia-50);
+    --sidebar-ring: var(--color-fuchsia-400);
+}
+.dark[data-color-scheme="fuchsia"] {
+    --primary: var(--color-fuchsia-500);
+    --primary-foreground: var(--color-fuchsia-50);
+    --ring: var(--color-fuchsia-900);
+    --sidebar-primary: var(--color-fuchsia-500);
+    --sidebar-primary-foreground: var(--color-fuchsia-50);
+    --sidebar-ring: var(--color-fuchsia-900);
+}
+
+.light[data-color-scheme="green"] {
+    --primary: var(--color-green-600);
+    --primary-foreground: var(--color-green-50);
+    --ring: var(--color-green-400);
+    --chart-1: var(--color-green-300);
+    --chart-2: var(--color-green-500);
+    --chart-3: var(--color-green-600);
+    --chart-4: var(--color-green-700);
+    --chart-5: var(--color-green-800);
+    --sidebar-primary: var(--color-green-600);
+    --sidebar-primary-foreground: var(--color-green-50);
+    --sidebar-ring: var(--color-green-400);
+}
+.dark[data-color-scheme="green"] {
+    --primary: var(--color-green-500);
+    --primary-foreground: var(--color-green-50);
+    --ring: var(--color-green-900);
+    --sidebar-primary: var(--color-green-500);
+    --sidebar-primary-foreground: var(--color-green-50);
+    --sidebar-ring: var(--color-green-900);
+}
+
+.light[data-color-scheme="indigo"] {
+    --primary: var(--color-indigo-600);
+    --primary-foreground: var(--color-indigo-50);
+    --ring: var(--color-indigo-400);
+    --chart-1: var(--color-indigo-300);
+    --chart-2: var(--color-indigo-500);
+    --chart-3: var(--color-indigo-600);
+    --chart-4: var(--color-indigo-700);
+    --chart-5: var(--color-indigo-800);
+    --sidebar-primary: var(--color-indigo-600);
+    --sidebar-primary-foreground: var(--color-indigo-50);
+    --sidebar-ring: var(--color-indigo-400);
+}
+.dark[data-color-scheme="indigo"] {
+    --primary: var(--color-indigo-500);
+    --primary-foreground: var(--color-indigo-50);
+    --ring: var(--color-indigo-900);
+    --sidebar-primary: var(--color-indigo-500);
+    --sidebar-primary-foreground: var(--color-indigo-50);
+    --sidebar-ring: var(--color-indigo-900);
+}
+
+.light[data-color-scheme="lime"] {
+    --primary: var(--color-lime-600);
+    --primary-foreground: var(--color-lime-950);
+    --ring: var(--color-lime-400);
+    --chart-1: var(--color-lime-300);
+    --chart-2: var(--color-lime-500);
+    --chart-3: var(--color-lime-600);
+    --chart-4: var(--color-lime-700);
+    --chart-5: var(--color-lime-800);
+    --sidebar-primary: var(--color-lime-600);
+    --sidebar-primary-foreground: var(--color-lime-950);
+    --sidebar-ring: var(--color-lime-400);
+}
+.dark[data-color-scheme="lime"] {
+    --primary: var(--color-lime-500);
+    --primary-foreground: var(--color-lime-950);
+    --ring: var(--color-lime-900);
+    --sidebar-primary: var(--color-lime-500);
+    --sidebar-primary-foreground: var(--color-lime-950);
+    --sidebar-ring: var(--color-lime-900);
+}
+
+.light[data-color-scheme="orange"] {
+    --primary: var(--color-orange-600);
+    --primary-foreground: var(--color-orange-50);
+    --ring: var(--color-orange-400);
+    --chart-1: var(--color-orange-300);
+    --chart-2: var(--color-orange-500);
+    --chart-3: var(--color-orange-600);
+    --chart-4: var(--color-orange-700);
+    --chart-5: var(--color-orange-800);
+    --sidebar-primary: var(--color-orange-600);
+    --sidebar-primary-foreground: var(--color-orange-50);
+    --sidebar-ring: var(--color-orange-400);
+}
+.dark[data-color-scheme="orange"] {
+    --primary: var(--color-orange-500);
+    --primary-foreground: var(--color-orange-50);
+    --ring: var(--color-orange-900);
+    --sidebar-primary: var(--color-orange-500);
+    --sidebar-primary-foreground: var(--color-orange-50);
+    --sidebar-ring: var(--color-orange-900);
+}
+
+.light[data-color-scheme="pink"] {
+    --primary: var(--color-pink-600);
+    --primary-foreground: var(--color-pink-50);
+    --ring: var(--color-pink-400);
+    --chart-1: var(--color-pink-300);
+    --chart-2: var(--color-pink-500);
+    --chart-3: var(--color-pink-600);
+    --chart-4: var(--color-pink-700);
+    --chart-5: var(--color-pink-800);
+    --sidebar-primary: var(--color-pink-600);
+    --sidebar-primary-foreground: var(--color-pink-50);
+    --sidebar-ring: var(--color-pink-400);
+}
+.dark[data-color-scheme="pink"] {
+    --primary: var(--color-pink-500);
+    --primary-foreground: var(--color-pink-50);
+    --ring: var(--color-pink-900);
+    --sidebar-primary: var(--color-pink-500);
+    --sidebar-primary-foreground: var(--color-pink-50);
+    --sidebar-ring: var(--color-pink-900);
+}
+
+.light[data-color-scheme="purple"] {
+    --primary: var(--color-purple-600);
+    --primary-foreground: var(--color-purple-50);
+    --ring: var(--color-purple-400);
+    --chart-1: var(--color-purple-300);
+    --chart-2: var(--color-purple-500);
+    --chart-3: var(--color-purple-600);
+    --chart-4: var(--color-purple-700);
+    --chart-5: var(--color-purple-800);
+    --sidebar-primary: var(--color-purple-600);
+    --sidebar-primary-foreground: var(--color-purple-50);
+    --sidebar-ring: var(--color-purple-400);
+}
+.dark[data-color-scheme="purple"] {
+    --primary: var(--color-purple-500);
+    --primary-foreground: var(--color-purple-50);
+    --ring: var(--color-purple-900);
+    --sidebar-primary: var(--color-purple-500);
+    --sidebar-primary-foreground: var(--color-purple-50);
+    --sidebar-ring: var(--color-purple-900);
+}
+
+.light[data-color-scheme="red"] {
+    --primary: var(--color-red-600);
+    --primary-foreground: var(--color-red-50);
+    --ring: var(--color-red-400);
+    --chart-1: var(--color-red-300);
+    --chart-2: var(--color-red-500);
+    --chart-3: var(--color-red-600);
+    --chart-4: var(--color-red-700);
+    --chart-5: var(--color-red-800);
+    --sidebar-primary: var(--color-red-600);
+    --sidebar-primary-foreground: var(--color-red-50);
+    --sidebar-ring: var(--color-red-400);
+}
+.dark[data-color-scheme="red"] {
+    --primary: var(--color-red-500);
+    --primary-foreground: var(--color-red-50);
+    --ring: var(--color-red-900);
+    --sidebar-primary: var(--color-red-500);
+    --sidebar-primary-foreground: var(--color-red-50);
+    --sidebar-ring: var(--color-red-900);
+}
+
+.light[data-color-scheme="rose"] {
+    --primary: var(--color-rose-600);
+    --primary-foreground: var(--color-rose-50);
+    --ring: var(--color-rose-400);
+    --chart-1: var(--color-rose-300);
+    --chart-2: var(--color-rose-500);
+    --chart-3: var(--color-rose-600);
+    --chart-4: var(--color-rose-700);
+    --chart-5: var(--color-rose-800);
+    --sidebar-primary: var(--color-rose-600);
+    --sidebar-primary-foreground: var(--color-rose-50);
+    --sidebar-ring: var(--color-rose-400);
+}
+.dark[data-color-scheme="rose"] {
+    --primary: var(--color-rose-500);
+    --primary-foreground: var(--color-rose-50);
+    --ring: var(--color-rose-900);
+    --sidebar-primary: var(--color-rose-500);
+    --sidebar-primary-foreground: var(--color-rose-50);
+    --sidebar-ring: var(--color-rose-900);
+}
+
+.light[data-color-scheme="sky"] {
+    --primary: var(--color-sky-600);
+    --primary-foreground: var(--color-sky-50);
+    --ring: var(--color-sky-400);
+    --chart-1: var(--color-sky-300);
+    --chart-2: var(--color-sky-500);
+    --chart-3: var(--color-sky-600);
+    --chart-4: var(--color-sky-700);
+    --chart-5: var(--color-sky-800);
+    --sidebar-primary: var(--color-sky-600);
+    --sidebar-primary-foreground: var(--color-sky-50);
+    --sidebar-ring: var(--color-sky-400);
+}
+.dark[data-color-scheme="sky"] {
+    --primary: var(--color-sky-500);
+    --primary-foreground: var(--color-sky-50);
+    --ring: var(--color-sky-900);
+    --sidebar-primary: var(--color-sky-500);
+    --sidebar-primary-foreground: var(--color-sky-50);
+    --sidebar-ring: var(--color-sky-900);
+}
+
+.light[data-color-scheme="teal"] {
+    --primary: var(--color-teal-600);
+    --primary-foreground: var(--color-teal-50);
+    --ring: var(--color-teal-400);
+    --chart-1: var(--color-teal-300);
+    --chart-2: var(--color-teal-500);
+    --chart-3: var(--color-teal-600);
+    --chart-4: var(--color-teal-700);
+    --chart-5: var(--color-teal-800);
+    --sidebar-primary: var(--color-teal-600);
+    --sidebar-primary-foreground: var(--color-teal-50);
+    --sidebar-ring: var(--color-teal-400);
+}
+.dark[data-color-scheme="teal"] {
+    --primary: var(--color-teal-500);
+    --primary-foreground: var(--color-teal-50);
+    --ring: var(--color-teal-900);
+    --sidebar-primary: var(--color-teal-500);
+    --sidebar-primary-foreground: var(--color-teal-50);
+    --sidebar-ring: var(--color-teal-900);
+}
+
+.light[data-color-scheme="violet"] {
+    --primary: var(--color-violet-600);
+    --primary-foreground: var(--color-violet-50);
+    --ring: var(--color-violet-400);
+    --chart-1: var(--color-violet-300);
+    --chart-2: var(--color-violet-500);
+    --chart-3: var(--color-violet-600);
+    --chart-4: var(--color-violet-700);
+    --chart-5: var(--color-violet-800);
+    --sidebar-primary: var(--color-violet-600);
+    --sidebar-primary-foreground: var(--color-violet-50);
+    --sidebar-ring: var(--color-violet-400);
+}
+.dark[data-color-scheme="violet"] {
+    --primary: var(--color-violet-500);
+    --primary-foreground: var(--color-violet-50);
+    --ring: var(--color-violet-900);
+    --sidebar-primary: var(--color-violet-500);
+    --sidebar-primary-foreground: var(--color-violet-50);
+    --sidebar-ring: var(--color-violet-900);
+}
+
+.light[data-color-scheme="yellow"] {
+    --primary: var(--color-yellow-500);
+    --primary-foreground: var(--color-yellow-950);
+    --ring: var(--color-yellow-400);
+    --chart-1: var(--color-yellow-300);
+    --chart-2: var(--color-yellow-500);
+    --chart-3: var(--color-yellow-600);
+    --chart-4: var(--color-yellow-700);
+    --chart-5: var(--color-yellow-800);
+    --sidebar-primary: var(--color-yellow-500);
+    --sidebar-primary-foreground: var(--color-yellow-950);
+    --sidebar-ring: var(--color-yellow-400);
+}
+.dark[data-color-scheme="yellow"] {
+    --primary: var(--color-yellow-400);
+    --primary-foreground: var(--color-yellow-950);
+    --ring: var(--color-yellow-900);
+    --sidebar-primary: var(--color-yellow-400);
+    --sidebar-primary-foreground: var(--color-yellow-950);
+    --sidebar-ring: var(--color-yellow-900);
+}
