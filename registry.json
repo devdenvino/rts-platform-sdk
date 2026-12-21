@@ -32,6 +32,46 @@
       ]
     },
     {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "Sidebar, optional app switcher, navigation and user menu. Reads the menu from useNav and the user from useAuth.",
+      "dependencies": [
+        "@devdenvino/rts-platform-sdk",
+        "@tanstack/react-router",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/avatar",
+        "@rts/collapsible",
+        "@rts/dropdown-menu",
+        "@rts/separator",
+        "@rts/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/app-shell/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/app-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/nav-access.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/user-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "accordion",

@@ -39,6 +39,30 @@ const items = [
   },
 ]
 
+// Blocks: hand-written compositions of the ui items, listed here with what they need.
+const BLOCKS = [
+  {
+    name: 'app-shell',
+    title: 'App shell',
+    description: 'Sidebar, optional app switcher, navigation and user menu. Reads the menu from useNav and the user from useAuth.',
+    dir: 'blocks/app-shell',
+    dependencies: ['@devdenvino/rts-platform-sdk', '@tanstack/react-router', 'lucide-react'],
+    uses: ['avatar', 'collapsible', 'dropdown-menu', 'separator', 'sidebar'],
+  },
+]
+for (const b of BLOCKS) {
+  const names = readdirSync(join(out, b.dir)).sort()
+  items.push({
+    name: b.name,
+    type: 'registry:block',
+    title: b.title,
+    description: b.description,
+    dependencies: b.dependencies,
+    registryDependencies: b.uses.map((u) => `${NAMESPACE}/${u}`),
+    files: names.map((n) => ({ path: `registry/${b.dir}/${n}`, type: 'registry:component' })),
+  })
+}
+
 const files = readdirSync(src, { withFileTypes: true })
   .filter((f) => f.isFile() && /\.tsx$/.test(f.name) && !/\.stories\.tsx$/.test(f.name))
   .map((f) => f.name)
