@@ -12,7 +12,7 @@ const hooksDir = resolve(process.argv[4] ?? '../rts-common/src/hooks')
 const out = resolve('registry')
 
 rmSync(join(out, 'ui'), { recursive: true, force: true })
-for (const d of ['status-routes', 'global-dialog']) rmSync(join(out, 'blocks', d), { recursive: true, force: true })
+for (const d of ['status-routes', 'global-dialog'])  rmSync(join(out, 'blocks', d), { recursive: true, force: true })
 mkdirSync(join(out, 'ui'), { recursive: true })
 mkdirSync(join(out, 'lib'), { recursive: true })
 mkdirSync(join(out, 'hooks'), { recursive: true })
@@ -107,6 +107,23 @@ const EXTRAS = [
     files: [{ from: `${common}/components/ui/custom/breadcrumb.tsx`, to: 'ui/router-breadcrumb.tsx', type: 'registry:ui' }],
   },
   {
+    name: 'icons',
+    type: 'registry:ui',
+    title: 'Icons',
+    dependencies: ['lucide-react', 'motion'],
+    files: [{ from: `${common}/components/ui/custom/icons.tsx`, to: 'ui/custom/icons.tsx', type: 'registry:ui', target: 'src/components/ui/custom/icons.tsx' }],
+  },
+  {
+    name: 'data-table',
+    type: 'registry:ui',
+    title: 'Data table (TanStack Table)',
+    dependencies: ['@radix-ui/react-dropdown-menu', '@radix-ui/react-icons', '@tanstack/react-router', '@tanstack/react-table', '@tanstack/react-virtual', 'lucide-react'],
+    uses: ['badge', 'button', 'checkbox', 'command', 'dropdown-menu', 'icons', 'input-group', 'popover', 'select', 'separator', 'table', 'utils'],
+    files: ['data-table', 'data-table-column-header', 'data-table-faceted-filter', 'data-table-pagination', 'data-table-row-actions', 'data-table-toolbar', 'data-table-view-options'].map((n) => ({
+      from: `${common}/components/ui/custom/data-table/${n}.tsx`, to: `ui/custom/data-table/${n}.tsx`, type: 'registry:ui', target: `src/components/ui/custom/data-table/${n}.tsx`,
+    })).concat([{ from: `${common}/components/ui/custom/data-table/index.ts`, to: 'ui/custom/data-table/index.ts', type: 'registry:ui', target: 'src/components/ui/custom/data-table/index.ts' }]),
+  },
+  {
     name: 'theme',
     type: 'registry:block',
     title: 'Light/dark theme',
@@ -123,7 +140,9 @@ for (const x of EXTRAS) {
   const files = x.files.map((f) => {
     const dest = join(out, f.to)
     mkdirSync(dirname(dest), { recursive: true })
-    if (!f.keep) writeFileSync(dest, rewrite(readFileSync(f.from, 'utf8')))
+    // data-table.tsx imports `type Row` and never uses it (fails noUnusedLocals in apps).
+    const fix = f.to.endsWith('data-table/data-table.tsx') ? (t) => t.replace(/  type Row,\r?\n/, '') : (t) => t
+    if (!f.keep) writeFileSync(dest, fix(rewrite(readFileSync(f.from, 'utf8'))))
     const target = f.target ?? (f.type === 'registry:component' ? `src/components/${f.to.replace(/^blocks\//, '')}` : undefined)
     return { path: `registry/${f.to}`, type: f.type, ...(target ? { target } : {}) }
   })

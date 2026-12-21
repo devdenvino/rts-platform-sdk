@@ -180,6 +180,91 @@
       ]
     },
     {
+      "name": "icons",
+      "type": "registry:ui",
+      "title": "Icons",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/custom/icons.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table (TanStack Table)",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "@radix-ui/react-icons",
+        "@tanstack/react-router",
+        "@tanstack/react-table",
+        "@tanstack/react-virtual",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/badge",
+        "@rts/button",
+        "@rts/checkbox",
+        "@rts/command",
+        "@rts/dropdown-menu",
+        "@rts/icons",
+        "@rts/input-group",
+        "@rts/popover",
+        "@rts/select",
+        "@rts/separator",
+        "@rts/table",
+        "@rts/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/custom/data-table/data-table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/data-table-column-header.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table-column-header.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/data-table-faceted-filter.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table-faceted-filter.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/data-table-pagination.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table-pagination.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/data-table-row-actions.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table-row-actions.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/data-table-toolbar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table-toolbar.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/data-table-view-options.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/data-table-view-options.tsx"
+        },
+        {
+          "path": "registry/ui/custom/data-table/index.ts",
+          "type": "registry:ui",
+          "target": "src/components/ui/custom/data-table/index.ts"
+        }
+      ]
+    },
+    {
       "name": "theme",
       "type": "registry:block",
       "title": "Light/dark theme",
