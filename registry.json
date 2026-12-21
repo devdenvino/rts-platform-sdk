@@ -596,25 +596,6 @@
       ]
     },
     {
-      "name": "code-block",
-      "type": "registry:ui",
-      "title": "code-block",
-      "dependencies": [
-        "class-variance-authority",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@rts/button",
-        "@rts/utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/code-block.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "collapsible",
@@ -1087,25 +1068,6 @@
       ]
     },
     {
-      "name": "questionnaire",
-      "type": "registry:ui",
-      "title": "questionnaire",
-      "dependencies": [
-        "@shadcn/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@rts/button",
-        "@rts/utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/questionnaire.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "radio-group",
@@ -1413,24 +1375,6 @@
       "files": [
         {
           "path": "registry/ui/tooltip.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "trace",
-      "type": "registry:ui",
-      "title": "trace",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@rts/collapsible",
-        "@rts/utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/trace.tsx",
           "type": "registry:ui"
         }
       ]

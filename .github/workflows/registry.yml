@@ -1,0 +1,43 @@
+name: Registry
+
+# Serves the component registry as static JSON on GitHub Pages:
+#   https://<owner>.github.io/<repo>/r/{name}.json
+# Enable it once: Settings > Pages > Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+    paths: ['registry/**', 'scripts/build-registry.mjs', 'registry.json']
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build
+      - name: Scan for secrets and internal names
+        env:
+          SCAN_DENY: ${{ vars.SCAN_DENY }}
+        run: node scripts/scan.mjs
+      - run: mkdir -p site && cp -r public/r site/r
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

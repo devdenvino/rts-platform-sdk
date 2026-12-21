@@ -17,7 +17,9 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "registry:build": "node scripts/build-registry.mjs && shadcn build --output ./public/r"
+    "registry:build": "node scripts/build-registry.mjs && shadcn build --output ./public/r",
+    "scan": "node scripts/scan.mjs",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build && node scripts/scan.mjs"
   },
   "peerDependencies": {
     "@tanstack/react-router": ">=1.100.0",
@@ -44,5 +46,22 @@
     "typescript": "~5.9.3",
     "vitest": "^3.2.4"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devdenvino/rts-platform-sdk.git"
+  },
+  "homepage": "https://github.com/devdenvino/rts-platform-sdk#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "micro-frontend",
+    "module-federation",
+    "shell",
+    "host",
+    "oidc",
+    "shadcn",
+    "registry"
+  ]
 }

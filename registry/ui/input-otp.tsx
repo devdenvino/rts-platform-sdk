@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import { OTPInput, OTPInputContext } from "input-otp"
+
+import { cn } from "@/lib/utils"
 import { MinusIcon } from "lucide-react"
 
 function InputOTP({
