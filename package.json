@@ -17,9 +17,10 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "registry:build": "node scripts/build-registry.mjs && shadcn build --output ./public/r",
+    "registry:build": "shadcn build --output ./public/r",
     "scan": "node scripts/scan.mjs",
-    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build && node scripts/scan.mjs"
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build && node scripts/scan.mjs",
+    "registry:generate": "node scripts/build-registry.mjs"
   },
   "peerDependencies": {
     "@tanstack/react-router": ">=1.100.0",

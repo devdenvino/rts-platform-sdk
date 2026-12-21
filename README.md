@@ -17,7 +17,7 @@ Also in the package: `useAuth` with `HostAuthProvider` (embedded) and `OidcAuthP
 
 ## Component registry
 
-`registry/` holds shadcn components that apps copy in instead of importing a shared library. `pnpm registry:build` regenerates `registry.json` from the source folder and writes static JSON to `public/r/` (serve it from any web server; nothing needs publishing).
+`registry/` holds shadcn components that apps copy in instead of importing a shared library. `registry.json` and `registry/` are the source. `pnpm registry:build` writes static JSON to `public/r/` (`pnpm registry:generate` rebuilds `registry.json` and `registry/ui` from a folder of shadcn components, for maintainers) (serve it from any web server; nothing needs publishing).
 
 In an app's `components.json`:
 
