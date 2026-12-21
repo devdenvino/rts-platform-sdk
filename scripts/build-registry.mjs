@@ -130,6 +130,7 @@ const EXTRAS = [
     description: 'ThemeProvider and useTheme, plus the CSS variables for the colour schemes.',
     files: [
       { from: 'registry/blocks/theme/theme-provider.tsx', to: 'blocks/theme/theme-provider.tsx', type: 'registry:component', keep: true },
+      { from: 'registry/blocks/theme/color-scheme-picker.tsx', to: 'blocks/theme/color-scheme-picker.tsx', type: 'registry:component', keep: true },
       ...['themes', 'config', 'variables', 'base'].map((n) => ({
         from: `${common}/styles/${n}.css`, to: `styles/${n}.css`, type: 'registry:file', target: `src/styles/${n}.css`,
       })),

@@ -1,4 +1,4 @@
-import { useAuth } from '@devdenvino/rts-platform-sdk'
+import { useAuth, type UserLink } from '@devdenvino/rts-platform-sdk'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   DropdownMenu,
@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar'
 import { ChevronsUpDown, LogOut } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
 function initials(name: string): string {
@@ -21,8 +22,8 @@ function initials(name: string): string {
     .join('')
 }
 
-/** The signed-in user and sign-out. `children` are extra menu items, e.g. a theme switch. */
-export function UserMenu({ children }: { children?: ReactNode }) {
+/** The signed-in user and sign-out. `links` come from the open app (Profile, Settings); `children` are extra items, e.g. a theme switch. */
+export function UserMenu({ links = [], children }: { links?: UserLink[]; children?: ReactNode }) {
   const { user, signoutRedirect } = useAuth()
   const { isMobile } = useSidebar()
   const name = user?.profile.name ?? user?.profile.preferred_username ?? 'User'
@@ -47,6 +48,14 @@ export function UserMenu({ children }: { children?: ReactNode }) {
           <DropdownMenuContent className="min-w-56 rounded-lg" side={isMobile ? 'bottom' : 'right'} align="end" sideOffset={4}>
             <DropdownMenuLabel className="text-xs text-muted-foreground">{email || name}</DropdownMenuLabel>
             <DropdownMenuSeparator />
+            {links.map(({ title, href, icon: Icon }) => (
+              <DropdownMenuItem key={href} asChild>
+                <Link to={href}>
+                  {Icon ? <Icon className="size-4" /> : null} {title}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+            {links.length ? <DropdownMenuSeparator /> : null}
             {children}
             {children ? <DropdownMenuSeparator /> : null}
             <DropdownMenuItem onClick={() => void signoutRedirect()}>

@@ -28,9 +28,19 @@ export interface NavMenu extends PageLink {
   pageLinks?: PageLink[]
 }
 
+/** An entry the app wants in the host's user menu, e.g. Profile or Settings. `href` is relative to `basePath`. */
+export interface UserLink {
+  title: string
+  href: string
+  /** A component that takes `className`, e.g. an icon. */
+  icon?: ComponentType<{ className?: string }>
+}
+
 export interface NavData {
   menuItems: NavMenu[]
   basePath?: string
+  /** Shown in the host's user menu while this app is open. Read from the main menu data only (not the end menu). */
+  userLinks?: UserLink[]
 }
 
 export interface HostAuth {

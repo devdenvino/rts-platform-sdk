@@ -276,6 +276,11 @@
           "target": "src/components/theme/theme-provider.tsx"
         },
         {
+          "path": "registry/blocks/theme/color-scheme-picker.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme/color-scheme-picker.tsx"
+        },
+        {
           "path": "registry/styles/themes.css",
           "type": "registry:file",
           "target": "src/styles/themes.css"
@@ -574,6 +579,25 @@
       "files": [
         {
           "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "code-block",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/button",
+        "@rts/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-block.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1051,6 +1075,25 @@
       ]
     },
     {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "questionnaire",
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/button",
+        "@rts/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "radio-group",
@@ -1358,6 +1401,24 @@
       "files": [
         {
           "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "trace",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/collapsible",
+        "@rts/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/trace.tsx",
           "type": "registry:ui"
         }
       ]

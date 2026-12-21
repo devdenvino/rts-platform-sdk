@@ -41,6 +41,7 @@ export function AppShell({ apps, seeAllHref = '/', header, userMenuItems, brand,
   // prefixHrefs adds the app's base path to its links.
   const nav = visibleNav(prefixHrefs(navItems), access)
   const endNav = visibleNav(prefixHrefs(endNavItems), access)
+  const userLinks = navItems.userLinks?.map((link) => ({ ...link, href: `${navItems.basePath ?? ''}${link.href}` }))
 
   return (
     <SidebarProvider>
@@ -57,7 +58,7 @@ export function AppShell({ apps, seeAllHref = '/', header, userMenuItems, brand,
           </div>
         </SidebarContent>
         <SidebarFooter>
-          <UserMenu>{userMenuItems}</UserMenu>
+          <UserMenu links={userLinks}>{userMenuItems}</UserMenu>
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
