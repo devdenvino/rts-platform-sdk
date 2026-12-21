@@ -4,9 +4,14 @@
   "description": "Contract and helpers shared by a host shell and the apps it embeds.",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
   "scripts": {
     "build": "tsup",
@@ -16,7 +21,8 @@
   "peerDependencies": {
     "@tanstack/react-router": ">=1.100.0",
     "oidc-client-ts": ">=3.0.0",
-    "react": ">=19.0.0"
+    "react": ">=19.0.0",
+    "axios": ">=1.7.0"
   },
   "devDependencies": {
     "@tanstack/react-router": "1.170.18",
@@ -25,7 +31,8 @@
     "react": "19.2.8",
     "tsup": "^8.5.0",
     "typescript": "~5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "axios": "^1.13.0"
   },
   "license": "MIT"
 }
