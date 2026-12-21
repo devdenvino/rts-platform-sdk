@@ -13,7 +13,7 @@ An app exposes `./mount` (`Mount`) from its Module Federation build. The host ca
 
 `mount` returns an `Unmount` function. `CONTRACT_VERSION` tells a host which shape an app implements.
 
-Planned: auth state, config resolution, an API client and telemetry helpers.
+Also in the package: `useAuth` with `HostAuthProvider` (embedded) and `OidcAuthProvider` (standalone sign-in), `getAppConfig`, and `createApiClient` (bearer token, one refresh-and-retry on 401). Planned: telemetry helpers.
 
 ## Component registry
 
