@@ -15,7 +15,7 @@ export interface AuthState {
   signinRedirect: () => Promise<unknown>
   /** Refreshes the token without a redirect. Resolves to the new user. */
   signinSilent: () => Promise<User | null | undefined>
-  signoutRedirect: () => Promise<unknown>
+  signoutRedirect: (args?: { post_logout_redirect_uri?: string }) => Promise<unknown>
   removeUser: () => Promise<unknown>
   /** Present when the session source emits events (standalone OIDC). */
   events?: {
@@ -48,7 +48,7 @@ export function HostAuthProvider({ auth, children }: { auth: HostAuth; children:
       isLoading: false,
       signinRedirect: () => auth.signinSilent(),
       signinSilent: () => auth.signinSilent(),
-      signoutRedirect: () => auth.signoutRedirect(),
+      signoutRedirect: (args) => auth.signoutRedirect(args),
       removeUser: async () => undefined,
     }),
     [auth, user],

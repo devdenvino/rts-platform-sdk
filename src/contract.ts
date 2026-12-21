@@ -50,7 +50,7 @@ export interface HostAuth {
   subscribe: (listener: () => void) => () => void
   /** Refreshes the token through the host's single sign-in session. Resolves to the new user. */
   signinSilent: () => Promise<User | null | undefined>
-  signoutRedirect: () => Promise<void>
+  signoutRedirect: (args?: { post_logout_redirect_uri?: string }) => Promise<void>
 }
 
 export interface MountContext {

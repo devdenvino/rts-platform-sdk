@@ -269,6 +269,13 @@
       "type": "registry:block",
       "title": "Light/dark theme",
       "description": "ThemeProvider and useTheme, plus the CSS variables for the colour schemes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@rts/button",
+        "@rts/popover"
+      ],
       "files": [
         {
           "path": "registry/blocks/theme/theme-provider.tsx",
@@ -279,6 +286,11 @@
           "path": "registry/blocks/theme/color-scheme-picker.tsx",
           "type": "registry:component",
           "target": "src/components/theme/color-scheme-picker.tsx"
+        },
+        {
+          "path": "registry/blocks/theme/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme/theme-toggle.tsx"
         },
         {
           "path": "registry/styles/themes.css",
