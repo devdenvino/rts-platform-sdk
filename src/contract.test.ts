@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { CONTRACT_VERSION, type Mount } from './index'
 
-it('exposes the contract version the hub checks', () => {
+it('exposes the contract version a host checks', () => {
   expect(CONTRACT_VERSION).toBe(2)
 })
 
