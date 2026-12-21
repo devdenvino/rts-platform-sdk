@@ -6,7 +6,7 @@ name: Registry
 on:
   push:
     branches: [main]
-    paths: ['registry/**', 'scripts/build-registry.mjs', 'registry.json']
+    paths: ['registry/**', 'registry.json', 'package.json', '.github/workflows/registry.yml']
   workflow_dispatch:
 
 permissions:
