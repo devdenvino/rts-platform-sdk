@@ -1,7 +1,7 @@
 {
   "name": "@devdenvino/rts-platform-sdk",
   "version": "0.1.0",
-  "description": "Contract and helpers shared by the hub and the apps it hosts.",
+  "description": "Contract and helpers shared by a host shell and the apps it embeds.",
   "type": "module",
   "sideEffects": false,
   "files": ["dist"],
