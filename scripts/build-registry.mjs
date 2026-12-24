@@ -40,30 +40,6 @@ const items = [
   },
 ]
 
-// Blocks: hand-written compositions of the ui items, listed here with what they need.
-const BLOCKS = [
-  {
-    name: 'app-shell',
-    title: 'App shell',
-    description: 'Sidebar, optional app switcher, navigation and user menu. Reads the menu from useNav and the user from useAuth.',
-    dir: 'blocks/app-shell',
-    dependencies: ['@devdenvino/rts-platform-sdk', '@tanstack/react-router', 'lucide-react'],
-    uses: ['avatar', 'collapsible', 'dropdown-menu', 'separator', 'sidebar'],
-  },
-]
-for (const b of BLOCKS) {
-  const names = readdirSync(join(out, b.dir)).sort()
-  items.push({
-    name: b.name,
-    type: 'registry:block',
-    title: b.title,
-    description: b.description,
-    dependencies: b.dependencies,
-    registryDependencies: b.uses.map((u) => `${NAMESPACE}/${u}`),
-    files: names.map((n) => ({ path: `registry/${b.dir}/${n}`, type: 'registry:component', target: `src/components/${b.name}/${n}` })),
-  })
-}
-
 // Extras: pieces taken from the common source folders (rewritten to the app's `@/` aliases) and hand-written ones.
 const common = resolve(process.argv[5] ?? '../rts-common/src')
 const rewrite = (t) =>
@@ -126,14 +102,9 @@ const EXTRAS = [
   {
     name: 'theme',
     type: 'registry:block',
-    title: 'Light/dark theme',
-    dependencies: ['lucide-react'],
-    uses: ['button', 'popover'],
-    description: 'ThemeProvider and useTheme, plus the CSS variables for the colour schemes.',
+    title: 'Theme CSS',
+    description: 'CSS variables for light, dark and the colour schemes.',
     files: [
-      { from: 'registry/blocks/theme/theme-provider.tsx', to: 'blocks/theme/theme-provider.tsx', type: 'registry:component', keep: true },
-      { from: 'registry/blocks/theme/color-scheme-picker.tsx', to: 'blocks/theme/color-scheme-picker.tsx', type: 'registry:component', keep: true },
-      { from: 'registry/blocks/theme/theme-toggle.tsx', to: 'blocks/theme/theme-toggle.tsx', type: 'registry:component', keep: true },
       ...['themes', 'config', 'variables', 'base'].map((n) => ({
         from: `${common}/styles/${n}.css`, to: `styles/${n}.css`, type: 'registry:file', target: `src/styles/${n}.css`,
       })),

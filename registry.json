@@ -32,51 +32,6 @@
       ]
     },
     {
-      "name": "app-shell",
-      "type": "registry:block",
-      "title": "App shell",
-      "description": "Sidebar, optional app switcher, navigation and user menu. Reads the menu from useNav and the user from useAuth.",
-      "dependencies": [
-        "@devdenvino/rts-platform-sdk",
-        "@tanstack/react-router",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@rts/avatar",
-        "@rts/collapsible",
-        "@rts/dropdown-menu",
-        "@rts/separator",
-        "@rts/sidebar"
-      ],
-      "files": [
-        {
-          "path": "registry/blocks/app-shell/app-shell.tsx",
-          "type": "registry:component",
-          "target": "src/components/app-shell/app-shell.tsx"
-        },
-        {
-          "path": "registry/blocks/app-shell/app-switcher.tsx",
-          "type": "registry:component",
-          "target": "src/components/app-shell/app-switcher.tsx"
-        },
-        {
-          "path": "registry/blocks/app-shell/nav-access.ts",
-          "type": "registry:component",
-          "target": "src/components/app-shell/nav-access.ts"
-        },
-        {
-          "path": "registry/blocks/app-shell/nav-items.tsx",
-          "type": "registry:component",
-          "target": "src/components/app-shell/nav-items.tsx"
-        },
-        {
-          "path": "registry/blocks/app-shell/user-menu.tsx",
-          "type": "registry:component",
-          "target": "src/components/app-shell/user-menu.tsx"
-        }
-      ]
-    },
-    {
       "name": "animations",
       "type": "registry:lib",
       "title": "Motion presets",
@@ -267,31 +222,9 @@
     {
       "name": "theme",
       "type": "registry:block",
-      "title": "Light/dark theme",
-      "description": "ThemeProvider and useTheme, plus the CSS variables for the colour schemes.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@rts/button",
-        "@rts/popover"
-      ],
+      "title": "Theme CSS",
+      "description": "CSS variables for light, dark and the colour schemes.",
       "files": [
-        {
-          "path": "registry/blocks/theme/theme-provider.tsx",
-          "type": "registry:component",
-          "target": "src/components/theme/theme-provider.tsx"
-        },
-        {
-          "path": "registry/blocks/theme/color-scheme-picker.tsx",
-          "type": "registry:component",
-          "target": "src/components/theme/color-scheme-picker.tsx"
-        },
-        {
-          "path": "registry/blocks/theme/theme-toggle.tsx",
-          "type": "registry:component",
-          "target": "src/components/theme/theme-toggle.tsx"
-        },
         {
           "path": "registry/styles/themes.css",
           "type": "registry:file",

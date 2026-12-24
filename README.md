@@ -15,6 +15,11 @@ An app exposes `./mount` (`Mount`) from its Module Federation build. The host ca
 
 Also in the package: `useAuth` with `HostAuthProvider` (embedded) and `OidcAuthProvider` (standalone sign-in), `getAppConfig`, and `createApiClient` (bearer token, one refresh-and-retry on 401). Planned: telemetry helpers.
 
+## App shell
+
+The app shell, search palette and theme controls are a package, not registry items:
+[`@devdenvino/rts-platform-ui`](https://github.com/devdenvino/rts-platform-ui).
+
 ## Component registry
 
 `registry/` holds shadcn components that apps copy in instead of importing a shared library. `registry.json` and `registry/` are the source. `pnpm registry:build` writes static JSON to `public/r/` (`pnpm registry:generate` rebuilds `registry.json` and `registry/ui` from a folder of shadcn components, for maintainers) (serve it from any web server; nothing needs publishing).
