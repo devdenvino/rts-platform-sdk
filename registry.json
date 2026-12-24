@@ -155,7 +155,6 @@
       "type": "registry:ui",
       "title": "Data table (TanStack Table)",
       "dependencies": [
-        "@radix-ui/react-dropdown-menu",
         "@radix-ui/react-icons",
         "@tanstack/react-router",
         "@tanstack/react-table",
@@ -515,7 +514,7 @@
       "type": "registry:ui",
       "title": "checkbox",
       "dependencies": [
-        "lucide-react",
+        "motion",
         "radix-ui"
       ],
       "registryDependencies": [

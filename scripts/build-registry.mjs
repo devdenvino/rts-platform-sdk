@@ -93,7 +93,7 @@ const EXTRAS = [
     name: 'data-table',
     type: 'registry:ui',
     title: 'Data table (TanStack Table)',
-    dependencies: ['@radix-ui/react-dropdown-menu', '@radix-ui/react-icons', '@tanstack/react-router', '@tanstack/react-table', '@tanstack/react-virtual', 'lucide-react'],
+    dependencies: ['@radix-ui/react-icons', '@tanstack/react-router', '@tanstack/react-table', '@tanstack/react-virtual', 'lucide-react'],
     uses: ['badge', 'button', 'checkbox', 'command', 'dropdown-menu', 'icons', 'input-group', 'popover', 'select', 'separator', 'table', 'utils'],
     files: ['data-table', 'data-table-column-header', 'data-table-faceted-filter', 'data-table-pagination', 'data-table-row-actions', 'data-table-toolbar', 'data-table-view-options'].map((n) => ({
       from: `${common}/components/ui/custom/data-table/${n}.tsx`, to: `ui/custom/data-table/${n}.tsx`, type: 'registry:ui', target: `src/components/ui/custom/data-table/${n}.tsx`,
